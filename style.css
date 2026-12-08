@@ -1,0 +1,237 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10131d;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 16px;
+    gap: 30px;
+}
+
+/* Título */
+
+h1 {
+    font-size: clamp(5rem, 8vw, 3rem);
+    font-weight: 850;
+    letter-spacing: -1.5px;
+    color: #f8fafc;
+}
+
+/* Selector de modos */
+
+.select {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: #1b2030;
+    padding: 7px;
+    border-radius: 14px;
+
+    width: min(100%, 100%);
+}
+
+.select button {
+    flex: 1;
+    padding: 13px 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #a5aec1;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.select button:hover {
+    background: #2b3245;
+    color: white;
+}
+
+.select button:focus {
+    background: #7556d9;
+    color: white;
+}
+
+/* Pantalla */
+
+.pantalla {
+    width: min(100%, 100%);
+    min-height: 230px;
+
+    background: #191e2c;
+    border: 1px solid #292f42;
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 20px;
+    gap: 25px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Reloj */
+
+#timer {
+    color: #f8fafc;
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* Inputs del temporizador */
+
+#tempoSelect {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+#tempoSelect input {
+    width: 85px;
+    padding: 13px 8px;
+
+    background: #252c3e;
+    border: 1px solid #39435a;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+#tempoSelect input:focus {
+    border-color: #9475f5;
+    box-shadow: 0 0 0 3px rgba(117, 86, 217, 0.2);
+}
+
+#tempoSelect input::placeholder {
+    color: #8490a8;
+}
+
+/* Ocultar flechas de los inputs numéricos */
+
+#tempoSelect input::-webkit-inner-spin-button,
+#tempoSelect input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#tempoSelect input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Botones de control */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: min(100%, 470px);
+}
+
+.buttons button {
+    flex: 1;
+    min-width: 110px;
+
+    padding: 15px 18px;
+    border: 1px solid #39435a;
+    border-radius: 12px;
+
+    background: #252c3e;
+    color: #e2e8f0;
+
+    font-size: 15px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.buttons button:first-child {
+    background: #7556d9;
+    border-color: #7556d9;
+    color: white;
+}
+
+.buttons button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.buttons button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 480px) {
+    body {
+        gap: 25px;
+        padding: 20px 14px;
+    }
+
+    .select {
+        gap: 3px;
+    }
+
+    .select button {
+        font-size: 12px;
+        padding: 12px 5px;
+    }
+
+    .pantalla {
+        min-height: 210px;
+        padding: 25px 12px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .buttons button {
+        min-width: 0;
+        padding: 14px 8px;
+        font-size: 13px;
+    }
+}
